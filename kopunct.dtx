@@ -1,0 +1,722 @@
+% \iffalse meta-comment
+%
+% Copyright (C) 2025 by Woohyun Kang <kangwh.2003@gmail.com>
+% -----------------------------------------------------------
+%
+% This file may be distributed and/or modified under the conditions of
+% the LaTeX Project Public License, either version 1.3c of this license
+% or (at your option) any later version. The latest version of this
+% license is in:
+%
+%    http://www.latex-project.org/lppl.txt
+%
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2006/05/20 or later.
+%
+% \fi
+%
+% \iffalse
+%<*driver>
+\DocumentMetadata{}
+\ProvidesFile{kopunct.dtx}[2025/05/27 v1.3 Package for providing macros to input Korean punctuation marks]
+\documentclass{ltxdoc}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
+%\def\actualchar{@}
+%\def\quotechar{"}
+%\def\encapchar{|}
+%\def\levelchar{!}
+\usepackage{hologo}
+\def\XeTeX{\hologo{XeTeX}}
+\usepackage{iftex}
+\usepackage{booktabs}
+\usepackage[hangul]{kotex}
+\usepackage{kotex-logo}
+\usepackage[oblivoir, vertical]{kopunct}
+\iftutex
+%    \setmainfont{SourceHanSerifKR}[Path = ./fonts/, Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold]
+%    \setsansfont{SourceHanSansKR}[Path = ./fonts/, Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold]
+%    \setmonofont{SourceHanMonoK}[Path = ./fonts/, Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold]
+\else
+    \usepackage[T1]{fontenc}
+    \SetSerifFonts{nanummj}{nanummj}
+\fi
+\begin{document}
+\DocInput{kopunct.dtx}
+\end{document}
+%</driver>
+% \fi
+% \CheckSum{0}
+%
+% \CharacterTable
+%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%   Digits        \0\1\2\3\4\5\6\7\8\9
+%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%   Dollar        \$     Percent       \%     Ampersand     \&
+%   Acute accent  \'     Left paren    \(     Right paren   \)
+%   Asterisk      \*     Plus          \+     Comma         \,
+%   Minus         \-     Point         \.     Solidus       \/
+%   Colon         \:     Semicolon     \;     Less than     \<
+%   Equals        \=     Greater than  \>     Question mark \?
+%   Commercial at \@     Left bracket  \[     Backslash     \\
+%   Right bracket \]     Circumflex    \^     Underscore    \_
+%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%   Right brace   \}     Tilde         \~}
+% \GetFileInfo{mypackage.dtx}
+% \DoNotIndex{}
+% \title{한국어 문장 부호를 조판하는 \textsf{kopunct}~패키지\thanks{이 문서는
+% 2025년 9월 27일에 작성된 \textsf{kopunct}~패키지 버전~1.3에 대응한다.}}
+% \author{강우현\\\href{mailto:kangwh.2003@gmail.com}{\texttt{kangwh.2003@gmail.com}}}
+% \changes{v1.0}{2024/04/20}{초기 버전}
+% \changes{v1.1}{2025/01/20}{Doc과 DocStrip으로 패키지 파일과 매뉴얼을 얻을 수 있도록 재작성}
+% \setcounter{GlossaryColumns}{1}
+% 
+% \maketitle
+% 
+% \begin{abstract}
+%     \textsf{kopunct}~패키지는 \LaTeX 에서 한국어 문장 부호를 올바르게 조판하는 명령어를 제공한다. 이 패키지를 불러오면 한국어 키보드에 등장하지 않는 가운뎃점\cdot 낫표\cdot 화살괄호\cdot 줄임표\cdot 모점\cdot 고리점과 다양한 형태의 괄호를 쉽게 입력할 수 있으며, 레거시 엔진에서는 더 보기 좋은 물결표를 얻을 수 있다.
+% \end{abstract}
+% 
+% \tableofcontents
+% 
+% \section{들어가며}
+% 국립국어원의 \nat{한글 맞춤법} 부록에는 여러 가지 문장 부호가 정의되어 있다. 그러나 한국어 키보드에 있는 13개\footnote{마침표, 물음표, 느낌표, 쉼표, 쌍점, 빗금, 큰따옴표, 작은따옴표, 소괄호, 중괄호, 대괄호, 붙임표, 물결표. \TeX\ 환경에서는 `\texttt{-\mbox{}-\mbox{}-}' 합자 덕분에 그나마 줄표까지는 잘 사용된다.}를 제외하면 입력의 불편함 때문에 잘 사용되지 않는다. 문자 메시지나 온라인 커뮤니티의 게시글 등 비공적인 글에는 문장 부호를 엄격히 지켜 사용할 필요가 없지만, 이러한 습관이 공적인 글을 쓸 때에도 이어져 공문이나 논문, 책 등을 쓸 때조차도 문장 부호를 잘못 사용하는 일이 흔하다.
+% 
+% 이 문제를 해결하기 위해서는 문장 부호에 대한 교육과 함께 한글 키보드 배열이 개선되어야 하지만, 사회적 비용을 고려하였을 때 한글 키보드 배열이 바뀔 일은 없으리라 본다. 따라서 필자는 \LaTeX 에서 한글 문장 부호의 입력을 보조하기 위해 이 패키지를 작성하였다.
+% 
+% \section{불러오기}
+% 다른 패키지들과 마찬가지로 전처리부에
+%\begin{verbatim}
+%\usepackage{kopunct}
+%\end{verbatim}
+% 를 입력하여 패키지를 불러오면 된다.\par
+% 유의 사항에는 다음과 같은 것들이 있다.
+% \begin{itemize}
+%  \item \koTeX 이나 \textsf{polyglossia} 등 한국어 조판과 관련된 패키지를 불러온 후에 이를 불러오는 것이 좋다.
+%  \item 레거시 엔진에서는 물결표를 조정하는 데 \textsf{graphicx}~패키지를 사용하므로, 이 패키지를 불러와야 한다. \textsf{kopunct}는 \textsf{graphicx}를 자동으로 불러오지 않는다. 패키지를 불러오는 순서는 중요하지 않다.
+%  \item 레거시 엔진에서는 T1~인코딩을 사용해야 한다. 이 인코딩을 사용하지 않는 경우 가운뎃점이 조판되지 않는다.
+% \end{itemize}
+% 
+% \section{기본 사용 방법}
+% 이 패키지에서 제공하는 문장 부호 조판 명령어를 설명한다. 이번 절에서 소개하는 명령어들은 |oblivoironly|~옵션을 지정한 경우 사용할 수 없다.
+% 
+% \subsection{가운뎃점과 줄임표}
+% \DescribeMacro{\cdot}
+% \DescribeMacro{\cdots}
+% 가운뎃점은 |\cdot|으로, 3점 줄임표는 |\cdots|로 입력한다. 현재 모드에 상관없이 동일한 명령어로 동일한 모양의 기호를 조판할 수 있다.
+% \DescribeMacro{\Cdots}
+% 6점 줄임표는 |\cdots|를 두 번 입력해도 되지만, 간편하게 |\Cdots|로도 입력할 수 있다.
+% \begin{quote}
+%  \textsf{\bfseries 예시} \par
+%  |아침\cdot 점심\cdot 저녁|\qquad\textrightarrow\quad 아침\cdot 점심\cdot 저녁 \par
+%  |이\cdots 이럴 수가\Cdots.|\qquad\textrightarrow\quad 이\cdots 이럴 수가\Cdots. \par
+%  |\(1 \cdot 2 \cdots 5 = 120\)|\qquad\textrightarrow\quad \(1 \cdot 2 \cdots 5 = 120\).
+% \end{quote}\par
+% \DescribeMacro{\hellipsis}
+% 유니코드 엔진의 \koTeX 에서는 6점 줄임표를 조판하는 명령어로 |\hellipsis|를 제공하는데,\footnote{어떤 이유에서인지 \LuaTeX-\ko 나 \XeTeX-\ko 의 설명서에는 이 사실이 나와 있지 않다.} \textsf{kopunct}는 이 명령어가 정의되어 있지 않은 경우에 한하여 |\hellipsis|를 정의해 준다.
+% \begin{quote}
+%  \textsf{\bfseries 예시} \par
+%  |이럴 수가\hellipsis.|\qquad\textrightarrow\quad 이럴 수가\hellipsis.
+% \end{quote}\par
+% \DescribeMacro{\dots}
+% \DescribeMacro{\ldots}
+% 한편, 유니코드 엔진에서 |\dots|와 |\ldots|는 레거시 엔진의 줄임표(\dots)와 다른 모양의 줄임표를 조판한다. 이 패키지는 엔진에 관계없이 |\dots|와 |\ldots|가 동일한 모양의 줄임표(영어 등에서 사용하는 모양)를 조판하도록 한다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |My brown fox is \dots gone!|\qquad\textrightarrow\quad My brown fox is \dots gone!
+% \end{quote}
+%
+% \changes{v1.3}{2025/09/27}{\texttt{\textbackslash cdots}와 cjk-\ko 의 호환성 관련 설명 추가}
+% 이 패키지의 줄임표 명령어는 cjk-\ko 와 호환되지 않는다. 따라서 레거시 엔진에서 |\usepackage[cjk]{kotex}|로 한국어 문서를 작성하는 경우에는 |nocdots|를 사용하기를 권장한다.
+% 
+% \subsection{낫표와 화살괄호}
+% \DescribeMacro{\nat}
+% 홑낫표는 |\nat|으로 입력한다. 인자를 입력하면 그 내용이 홑낫표에 싸인 채로 조판된다.
+% \DescribeMacro{\Nat}
+% `|n|'을 대문자~`|N|'으로 바꾸면 겹낫표가 조판된다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |\nat{홑낫표}|\qquad\textrightarrow\quad \nat{홑낫표}\par
+%  |\Nat{겹낫표}|\qquad\textrightarrow\quad \Nat{겹낫표}
+% \end{quote}\par
+% \DescribeMacro{\hwa}
+% \DescribeMacro{\Hwa}
+% 화살괄호는 |\hwa|와 |\Hwa|로 입력한다. 앞과 마찬가지로 소문자~|\hwa|는 홑화살괄호, 대문자~|\Hwa|는 겹화살괄호를 조판한다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |\hwa{홑화살괄호}|\qquad\textrightarrow\quad \hwa{홑화살괄호}\par
+%  |\Hwa{겹화살괄호}|\qquad\textrightarrow\quad \Hwa{겹화살괄호}
+% \end{quote}\par
+% \DescribeMacro{\lnat}
+% \DescribeMacro{\rnat}
+% \DescribeMacro{\lNat}
+% \DescribeMacro{\nNat}
+% \DescribeMacro{\lhwa}
+% \DescribeMacro{\rhwa}
+% \DescribeMacro{\lHwa}
+% \DescribeMacro{\rHwa}
+% 여는 쪽만 입력하려면 `|l|'을, 닫는 쪽만 입력하려면 `|r|'를 역슬래시 뒤에 입력하면 된다. 이때에는 인자를 지정하지 않는다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |\lnat 홑낫표\rnat|\qquad\textrightarrow\quad \lnat 홑낫표\rnat\par
+%  |\lNat 겹낫표\rNat|\qquad\textrightarrow\quad \lNat 겹낫표\rNat\par
+%  |\lhwa 홑화살괄호\rhwa|\qquad\textrightarrow\quad \lhwa 홑화살괄호\rhwa\par
+%  |\lHwa 겹화살괄호\rHwa|\qquad\textrightarrow\quad \lHwa 겹화살괄호\rHwa
+% \end{quote}
+%
+% \subsection{추가 괄호}
+% 2014년 이전의 문장 부호 규정에서는 대괄호의 모양이 `[~~]'이 아닌 `〔~~〕'였다. 그러나 `〔~~〕'보다 `[~~]'가 더 자주 쓰인다는 이유로 2014년 개정에서 대괄호의 기본 자형은 `[~~]'가 되었다. 그렇다고 해서 `〔~~〕'를 대괄호로 사용하지 못하는 것은 아니라고 적혀 있으므로, 이 패키지에서 `〔~~〕'를 입력하는 명령어를 제공하지 않을 이유도 없다. 여기에 유니코드의 `CJK Symbols and Punctuations(한중일 기호 및 구두점)' 영역에 있는 다양한 괄호들을 입력하는 명령어도 함께 제공한다. \par
+% 낫표와 화살괄호처럼, 다음에서 설명하는 명령어의 역슬래시 뒤에 `\texttt{l}'을 덧붙여 왼쪽 괄호만을, `\texttt{r}'을 덧붙여 오른쪽 괄호만을 조판할 수 있다. 괄호의 이름은 그 모양에 따라 필자가 임의로 붙인 것이다. \par
+% \DescribeMacro{\tort}
+% \DescribeMacro{\ltort}
+% \DescribeMacro{\rtort}
+% 사다리꼴 괄호~\tort{~~}는 |\tort|로 입력한다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |오늘\tort{5.1.(목)}은\cdots|\qquad\textrightarrow\quad 오늘\tort{5.1.(목)}은\cdots
+% \end{quote}
+% \DescribeMacro{\Tort}
+% \DescribeMacro{\lTort}
+% \DescribeMacro{\rTort}
+% 첫 글자가 대문자인 |\Tort|를 사용하면 겹사다리꼴 괄호~\Tort{~~}가 조판된다. 많은 한글 글꼴은 이 기호를 표시할 수 없으므로, 이 명령어를 사용하는 경우 기호가 잘 조판되었는지 확인하기를 권장한다.\footnote{레거시 엔진에서는 기본 한글 산세리프\cdot 고정폭 글꼴(나눔고딕)이 이 기호의 출력을 지원한다. 유니코드 엔진에서 사용할 수 있는 대표 글꼴에는 본명조\cdot 본고딕\cdot 본모노 시리즈가 있다. 이 내용은 \texttt{\textbackslash Lent}와 \texttt{\textbackslash Brac}에도 동일하게 적용된다.}\par
+% \DescribeMacro{\lent}
+% \DescribeMacro{\llent}
+% \DescribeMacro{\rlent}
+% 렌즈꼴 괄호~\lent{~~}는 |\lent|로 입력한다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |\lent{긴급} 급여 변경 안내|\qquad\textrightarrow\quad \lent{긴급} 급여 변경 안내
+% \end{quote}
+% \DescribeMacro{\Lent}
+% \DescribeMacro{\lLent}
+% \DescribeMacro{\rLent}
+% 첫 글자가 대문자인 |\Lent|를 사용하면 겹렌즈꼴 괄호~\Lent{~~}가 조판된다. |\Tort|와 마찬가지로, 글꼴에 따라 이 기호가 조판되지 않을 수 있으므로 문서 조판 후 검토를 권장한다. \par
+% \DescribeMacro{\Brac}
+% \DescribeMacro{\lBrac}
+% \DescribeMacro{\rBrac}
+% 마지막으로, |\Brac|을 사용하면 겹대괄호~[\![~~]\!]가 조판된다. |\Lent|나 |\Tort|와 마찬가지로, 글꼴에 따라 이 기호가 조판되지 않을 수 있다.\footnote{이 기호는 레거시 엔진의 나눔고딕도 지원하지 않는다.}
+% 
+% \subsection{모점과 고리점}
+% \DescribeMacro{\mo}
+% \DescribeMacro{\gori}
+% 세로쓰기 환경이나 옛 문헌을 조판할 때에는 쉼표 대신 모점을, 마침표 대신 고리점을 사용한다. 패키지를 불러올 때 |vertical|~옵션을 입력하면 모점과 고리점을 입력하는 명령어를 사용할 수 있게 된다. 고리점은 |\mo|, 고리점은 |\gori|로 입력한다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |모점\mo\ 고리점\gori|\qquad\textrightarrow\quad 모점\mo\ 고리점\gori
+% \end{quote}
+% 
+% 레거시 엔진에서는 글꼴 문제로 인해 기본 명조체의 모점과 고리점이 정상적인 위치가 아닌 우상단에 찍힌다. 이를 해결하기 위해서는 이들 기호에 한해서 고딕체를 사용하거나, 전처리부에
+% \begin{verbatim}
+% \SetSerifFonts{nanummj}{nanummj}
+% \end{verbatim}
+% 를 입력하여야 한다. 다만, 위 코드를 사용하면 한자를 명조체로 조판할 수 없게 된다.
+% 
+% \subsubsection{기호를 강제로 반각으로 조판}
+% 본래 모점과 고리점은 전각 기호이나, 한국어 조판 시에는 이들을 반각으로 처리하고 뒤에 공백을 넣는 것이 더 자연스럽다. \koTeX-utf와 \XeTeX-\ko 는 사용하는 글꼴에서 모점과 고리점의 글리프가 전각으로 디자인 되어 있어도 이를 강제로 반각으로 만들어 준다. \par
+% 이러한 처리가 불필요한 경우, \XeTeX 에서는 |\disablecjksymbolspacing|을 입력하여 반각 강제 기능을 끌 수 있다.
+% 
+% \section{물결표}
+% (\hologo{La})\TeX 에서 물결표는 |\textasciitilde| 또는 |\~{}|로 조판한다. 유니코드 엔진에서는 우리가 생각하는 모양의 물결표가 그려지지만, 레거시 엔진에서는 악센트로 쓰이는 형태의 물결표가 그려진다. 비슷한 모양의 수학 기호를 조판하는 |\sim|을 대안으로 제시하는 이도 있지만, 이 기호를 사용하면 문장부호만 도드라져 보인다. 이는 `실제' 물결표를 사용한 것도 아니므로 검색이나 복사 기능도 제대로 작동하지 않는다.
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |2010\~{}2015|\qquad\textrightarrow\quad 2010\char`\~2015 \par
+%  |381\(\sim\)403쪽|\qquad\textrightarrow\quad 381\(\sim\)403쪽
+% \end{quote}\par
+% \DescribeMacro{\~}
+% \textsf{kopunct}는 매크로를 재정의함으로써 레거시 엔진에서도 물결표가 바른 모양으로 그려지도록 한다. 패키지를 불러온 뒤 |\~{}|를 입력하면 된다. |\~|의 틸데 악센트를 조판하는 기능도 정상적으로 작동한다. 만약 --- 어떤 이유에서든 --- 틸데 악센트를 단독으로 출력해야 한다면 |\textasciitilde|를 입력하면 된다.\footnote{OT1~인코딩을 사용하는 경우에는 \texttt{\textbackslash textasciitilde}를 사용하더라도 물결표가 출력된다. 이때에는 `\texttt{\textbackslash symbol\{`\symbol{`~}\}}'를 입력하면 틸데 악센트를 얻을 수 있다.}
+% \begin{quote}
+%  \textsf{\bfseries 예시}\par
+%  |제1\~{}2장|\qquad\textrightarrow\quad 제1\~{}2장\par
+%  |Espa\~nol|\qquad\textrightarrow\quad Espa\~nol\par
+%  |틸데 악센트(\textasciitilde)|\qquad\textrightarrow\quad 틸데 악센트(\textasciitilde)
+% \end{quote}
+% 
+% \subsection{물결표 세부 조정}
+% \textsf{kopunct}~패키지는 \TeX 의 기본 로마자 글꼴인 Computer Modern Roman에 맞추어 틸데 악센트가 물결표처럼 보이도록 조정해 두었다. 따라서 기본 글꼴이 바뀐다면 물결표가 어울리지 않을 수 있다. 사용자는 내부 변수를 수정함으로써 현재 글꼴에 어울리도록 물결표의 크기와 위치를 조정할 수 있다. \par
+% \DescribeMacro{\TildeScaleFactor}
+% \DescribeMacro{\TildeRaise}
+% \DescribeMacro{\TildeHeight}
+% |\TildeScaleFactor|는 틸데를 확대할 배율로, 기본값은 1.5이다. |\TildeRaise|는 틸데의 상하 이동 값으로, 기본값은 \(-1.35\,\mathrm{ex}\)이다(음수이면 틸데가 아래로 내려간다). |\TildeHeight|는 물결표 문자의 높이 값으로, 기본값은 1\,ex이다. 이때 |\TildeRaise|와 |\TildeHeight|의 단위는 ex 또는 em으로 지정해야 글꼴의 크기 변화에 대응할 수 있다.
+% 
+% \subsection{다른 기호를 사용하여 물결표 조판}
+% 유니코드 문자표를 찾아 보면 키보드로 바로 입력할 수 있는 물결표(Tilde, \texttt{U+007E}) 외에도, 한중일 문장 부호용 물결표(Wave Dash, \texttt{U+301C})와 전각 물결표(Fullwidth Tilde, \texttt{U+FF5E})가 있다.\footnote{비슷한 모양의 기호로 Tilde Operator(\texttt{U+223C})도 있지만, 이는 말 그대로 수식에 적합한 기호이다.} 패키지를 불러올 때 \texttt{cjktilde}를 옵션으로 지정하면 |\~{}|를 입력했을 때 (컴파일 엔진에 관계없이) 한중일 문장 부호용 물결표가 조판되며, \texttt{fullwidthtilde}를 옵션으로 지정하면 |\~{}|를 입력했을 때 전각 물결표가 조판된다.\footnote{현재 사용하는 글꼴이 한중일 문장 부호용 물결표와 전각 물결표에 동일한 글리프를 사용한다면 컴파일 후 생성된 PDF~파일의 문자는 사용한 옵션에 관계없이 어느 한쪽으로만 검색될 수 있다.}
+% 
+% 문자 코드 등에 특별히 잘 알고 있거나, 물결표를 조판하는 데 특정 기호를 반드시 사용해야 하는 것이 아니라면 두 옵션은 불필요하다.
+% 
+% \section{\textsf{oblivoir}~호환 모드}
+% \textsf{oblivoir}~클래스는 한국어 문장 부호를 조판하는 명령어를 기본 제공한다. 패키지를 불러올 때 |oblivoir|~옵션을 지정하면 기본 명령어와 \textsf{oblivoir}~클래스의 명령어를 함께 사용할 수 있으며, |oblivoironly|~옵션을 지정하면 기본 명령어는 사용할 수 없고 \textsf{oblivoir}의 명령어만을 사용할 수 있다. 두 종류의 명령어의 대조표는 표~\ref{table:kopunctvsoblivoir}에서 확인할 수 있다.
+% \begin{table}
+%  \sffamily\small\centering
+%  \caption{\textsf{kopunct} 기본 명령어와 \textsf{oblivoir} 호환 명령어 대조표}
+%  \label{table:kopunctvsoblivoir}
+%  \begin{tabular}{llll}
+%   \toprule
+%   \bfseries 문장 부호 & \bfseries \textsf{kopunct} 기본 명령어 & \bfseries \textsf{oblivoir} 호환 명령어 \\
+%   \midrule
+%   가운뎃점 & |\cdot| & |\cntrdot| \\
+%   3점 줄임표(한국어) & |\cdots| & |\cntrdots| \\
+%   3점 줄임표(영어) & |\ldots| 또는 |\dots| & |\obldots| \\
+%   6점 줄임표 & |\Cdots| 또는 |\hellipsis| & |\obellipsis| \\
+%   홑낫표 & |\nat{...}| 또는 |\lnat ...\rnat| & |\snm{...}| \\
+%   겹낫표 & |\Nat{...}| 또는 |\lNat ...\rNat| & |\bnm{...}| \\
+%   홑화살괄호 & |\hwa{...}| 또는 |\lhwa ...\rhwa| & |\cnm{...}| \\
+%   겹화살괄호 & |\Hwa{...}| 또는 |\lHwa ...\rHwa| & |\ccnm{...}| \\
+%   \bottomrule
+%  \end{tabular}
+% \end{table}
+%
+% \section{패키지 옵션}
+% 현재 버전의 \textsf{kopunct}는 |nocdot|, |nocdots|, |notilde|, |cjktilde|, |fullwidthtilde|, |vertical|, |oblivoir|, |oblivoironly| 이렇게 여덟 개의 옵션을 제공한다. 앞서 설명한 |cjktilde|와 |fullwidthtilde|를 제외하고, 나머지 옵션 여섯 개의 설명을 아래에 제시한다.
+%
+% \subsection{재정의 방지 옵션}
+% \textsf{kopunct}는 |\cdot|, |\cdots|, |\textasciitilde|를 재정의함으로써 문장 부호를 조판하는 명령어를 제공한다. 이 과정에서 예기치 못한 문제가 생길 수 있기 때문에, \textsf{kopunct}는 이들을 재정의하지 않도록 지시하는 옵션을 제공한다. \par
+% |nocdot|은 |\cdot|을 재정의하지 않도록 한다. 따라서 가운뎃점은 소스 코드에 직접 입력하거나 |\textperiodcentered|를 사용하여 입력해야 한다.\par
+% |nocdots|는 |\cdots|를 재정의하지 않도록 한다. 이에 따라 |\Cdots|도 정의되지 않는다. 필요한 경우 레거시 엔진에서는 |\unichar{"2026}|을 입력하여,\footnote{단, cjk-\ko 로 한국어 문서를 조판하는 경우에는 \texttt{\textbackslash unichar}를 사용할 수 없다.} 유니코드 엔진에서는 |\textellipsis|나 |\dots|, |\ldots|를 사용하여 3점 줄임표를 입력할 수 있다. 유니코드 엔진에서는 줄임표 문자를 소스 파일에 직접 입력해도 된다. \par
+% |notilde|는 레거시 엔진에서 |\~|를 재정의하지 않도록 한다. 유니코드 엔진에서는 아무런 효과가 없다.
+%
+% \subsection{세로쓰기 기호 옵션}
+% |vertical|~옵션은 모점과 고리점을 조판하는 데 사용하는 명령어인 |\mo|와 |\gori|를 정의하도록 한다.
+%
+% \subsection{\textsf{oblivoir}~클래스 호환 옵션}
+% \textsf{oblivoir}~클래스는 한국어 문장 부호를 조판하는 자체적인 매크로를 제공한다. \textsf{kopunct}는 이 클래스와의 호환 기능을 제공한다. \par
+% |oblivoir|~옵션은 \textsf{kopunct}의 기본 명령어와 함께 \textsf{oblivoir}의 명령어를 사용할 수 있도록 한다. 반면, |oblivoironly|~옵션은 \textsf{kopunct}의 기본 명령어를 정의하지 않고 \textsf{oblivoir}의 문장 부호 명령어만을 정의한다. 호환 명령어는 본래의 클래스와 일부 다르게 동작할 수 있다. \par
+% |oblivoironly|를 지정한 경우, |\cdot|, |\cdots|, |\~|가 모두 재정의되지 않으므로 |nocdot|, |nocdots|, |notilde|는 아무 효과를 내지 않는다. |vertical|은 영향을 받지 않는다.
+% 
+% \MaybeStop{}
+% 
+% \section{구현}
+% 
+% \subsection{패키지 정보}
+% 패키지의 정보를 제공한다.
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{kopunct}[2025/09/27 v1.3
+    Package for providing macros to input Korean punctuation marks]
+%    \end{macrocode}
+% 
+% \subsection{옵션 선언}
+% 먼저 옵션을 처리하기 위한 스위치를 정의한다. 정의한 각 스위치는 |false|로 초기화한다.
+% \changes{v1.3}{2025/09/27}{\texttt{vertical}~옵션 추가됨}
+%    \begin{macrocode}
+\newif\ifkopunct@nocdot\kopunct@nocdotfalse
+\newif\ifkopunct@nocdots\kopunct@nocdotsfalse
+\newif\ifkopunct@vertical\kopunct@verticalfalse
+\newif\ifkopunct@oblivoir\kopunct@oblivoirfalse
+\newif\ifkopunct@oblivoironly\kopunct@oblivoironlyfalse
+%    \end{macrocode}
+% 물결표 관련 옵션은 0부터 3까지의 정수 값을 가진다. 기본값은 1이다.
+%    \begin{macrocode}
+\def\kopunct@tildestatus{1}
+%    \end{macrocode}
+% |\kopunct@tildestatus|가 0으로 설정되면 |\~{}|를 재정의하지 않음을 의미한다. 1로 설정되면 \texttt{U+007E}로 물결표를 조판하며, 레거시 엔진에서는 이 기호의 크기와 위치를 조정하여 보기 좋게 한다. 2로 설정되면 컴파일 엔진에 관계없이 \texttt{U+301C}로 물결표를 조판하며, 3으로 설정되면 컴파일 엔진에 관계없이 \texttt{U+FF5E}로 조판한다.
+% 이후 옵션을 선언한다.
+%    \begin{macrocode}
+\DeclareOption{nocdot}{\kopunct@nocdottrue}
+\DeclareOption{nocdots}{\kopunct@nocdotstrue}
+\DeclareOption{notilde}{\def\kopunct@tildestatus{0}}
+\DeclareOption{cjktilde}{\def\kopunct@tildestatus{2}}
+\DeclareOption{fullwidthtilde}{\def\kopunct@tildestatus{3}}
+\DeclareOption{vertical}{\kopunct@verticaltrue}
+\DeclareOption{oblivoir}{\kopunct@oblivoirtrue}
+\DeclareOption{oblivoironly}{%
+  \kopunct@oblivoirtrue
+  \kopunct@oblivoironlytrue
+}
+%    \end{macrocode}
+%
+% 옵션 선언이 완료되었으면 옵션을 처리한다.
+%    \begin{macrocode}
+\ProcessOptions\relax
+%    \end{macrocode}
+% 
+% \subsection{패키지 불러오기}
+% 레거시 엔진과 유니코드 엔진을 구분하기 위해 \textsf{iftex}~패키지를 불러온다.
+%    \begin{macrocode}
+\RequirePackage{iftex}
+%    \end{macrocode}
+% 이 패키지는 줄임표를 정의할 때와 물결표를 재정의할 때 사용된다.
+% 
+% \subsection{매크로 정의}
+% 기본 매크로는 |\ifkopunct@oblivoironly|~스위치가 |false|일 때에만 정의된다.
+%    \begin{macrocode}
+\ifkopunct@oblivoironly\else
+%    \end{macrocode}
+% 
+% \subsubsection{가운뎃점}
+% \begin{macro}{\cdot}
+%  텍스트 모드에서는 가운뎃점을, 수식 모드에서는 내적 기호를 조판하도록 |\cdot|을 재정의한다. 이 작업은 |\ifkopunct@nocdot|~스위치가 |false|일 때에만 진행된다.
+%    \begin{macrocode}
+  \ifkopunct@nocdot\else
+%    \end{macrocode}
+%  \begin{macro}{\math@cdot,\text@cdot}
+%   |\cdot|의 정의에는 |\math@cdot|과 |\text@cdot|이 필요하다. |\math@cdot|은 수식 모드에서 내적 기호를 조판할 때 실제로 사용할 제어 문자열, |\text@cdot|은 텍스트 모드에서 가운뎃점을 조판할 때 실제로 사용할 제어 문자열이다. 각각 기존의 |\cdot|과 |\textperiodcentered|의 정의를 복사하면 된다.
+%    \begin{macrocode}
+    \NewCommandCopy{\math@cdot}{\cdot}
+    \NewCommandCopy{\text@cdot}{\textperiodcentered}
+%    \end{macrocode}
+%  \end{macro}
+%  두 제어 문자열을 정의했다면 |\cdot|을 재정의한 뒤 스위치를 종료한다.
+%    \begin{macrocode}
+    \protected\def\cdot{\ifmmode\math@cdot\else\text@cdot\fi}
+  \fi
+%    \end{macrocode}
+% \end{macro}
+% 
+% \subsubsection{줄임표}
+% \begin{macro}{\cdots}
+%  텍스트 모드에서는 줄임표를, 수식 모드에서는 점이 가운데에 찍히는 줄임표를 조판하도록 |\cdots|를 재정의한다. 이 작업은 |\ifkopunct@nocdots|~스위치가 |true|일 때에만 진행된다.
+%    \begin{macrocode}
+  \ifkopunct@nocdots\else
+%    \end{macrocode}
+%  \begin{macro}{\math@cdots}
+%   |\cdot|과 마찬가지로, |\cdots|를 정의할 때에도 |\math@cdots|와 |\text@cdots|가 필요하다. |\math@cdots|는 간단히 |\cdots|의 기존 정의를 복사하면 된다.
+%    \begin{macrocode}
+    \NewCommandCopy{\math@cdots}{\cdots}
+%    \end{macrocode}
+%  \end{macro}
+%  \begin{macro}{\text@cdots}
+%   |\text@cdots|는 엔진에 따라 정의 방법이 다르다. 먼저 유니코드 엔진에서는 간단히 줄임표 문자(…, U+2026)를 |\text@cdots|로 정의하면 된다.
+%    \begin{macrocode}
+    \iftutex
+      \def\text@cdots{…}
+%    \end{macrocode}
+%   레거시 엔진에서는 |\unichar|과 |\DeclareUnicodeCharacter|를 사용하여 다음과 같이 정의한다. 줄임표 문자를 소스 파일에 직접 입력하더라도 줄임표가 올바른 모양으로 조판된다.
+%    \begin{macrocode}
+    \else
+      \DeclareTextCommandDefault{\text@cdots}{\unichar{"2026}}
+      \DeclareUnicodeCharacter{2026}{\unichar{"2026}}
+    \fi
+%    \end{macrocode}
+%  \end{macro}
+%  두 제어 문자열을 정의했다면 |\cdots|를 재정의한다.
+%    \begin{macrocode}
+    \protected\def\cdots{\ifmmode\math@cdots\else\text@cdots\fi}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\Cdots}
+%  6점 줄임표는 |\Cdots|로 정의한다.
+%    \begin{macrocode}
+    \protected\def\Cdots{%
+      \ifmmode\math@cdots\math@cdots\else\text@cdots\text@cdots\fi
+    }
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\hellipsis}
+%  |\hellipsis|가 정의되어 있지 않다면 이를 정의한다. 이는 \XeTeX-\ko 및 \LuaTeX-\ko 와의 호환을 위한 것이다.
+%    \begin{macrocode}
+    \@ifundefined{hellipsis}{%
+      \def\hellipsis{……}%
+    }{}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\textellipsis}
+%  유니코드 엔진에서도 |\dots|나 |\ldots|, |\textellipsis|가 레거시 엔진의 줄임표와 동일한 기호를 조판하도록 재정의한다.
+%    \begin{macrocode}
+    \iftutex
+      \UndeclareTextCommand{\textellipsis}{TU}
+    \fi
+%    \end{macrocode}
+% \end{macro}
+%  줄임표와 관련된 모든 매크로 정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+  \fi
+%    \end{macrocode}
+% 
+% \subsubsection{낫표와 화살괄호}
+% \begin{macro}{\lnat,\rnat,\nat}
+%  왼쪽 홑낫표는 |\lnat|으로, 오른쪽 홑낫표는 |\rnat|으로 조판한다.
+%    \begin{macrocode}
+  \newcommand*\lnat{「}\newcommand*\rnat{」}%
+%    \end{macrocode}
+%  이를 사용하여 인자를 홑낫표로 감싸는 |\nat|을 정의한다.
+%    \begin{macrocode}
+  \newcommand*\nat[1]{{\lnat{#1}\rnat}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lNat,\rNat,\Nat}
+%  겹낫표를 조판하는 |\lNat|, |\rNat|, |\Nat|도 동일한 방법으로 정의한다.
+%    \begin{macrocode}
+  \newcommand*\lNat{『}\newcommand*\rNat{』}%
+  \newcommand*\Nat[1]{{\lNat{#1}\rNat}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lhwa,\rhwa,\hwa}
+%  홑화살괄호는 |\lhwa|, |\rhwa|, |\hwa|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\lhwa{〈}\newcommand*\rhwa{〉}%
+  \newcommand*\hwa[1]{{\lhwa{#1}\rhwa}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lHwa,\rHwa,\Hwa}
+%  겹화살괄호는 |\lHwa|, |\rHwa|, |\Hwa|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\lHwa{《}\newcommand*\rHwa{》}%
+  \newcommand*\Hwa[1]{{\lHwa{#1}\rHwa}}%
+%    \end{macrocode}
+% \end{macro}
+% 
+% \subsubsection{추가 괄호}
+% 괄호류 매크로들도 위와 동일한 방법으로 정의된다. 매크로의 이름은 유니코드 문자표에 표기된 이름을 바탕으로 정하였다.
+% \changes{v1.2}{2025/05/01}{%
+%   \texttt{\textbackslash tort}, 
+%   \texttt{\textbackslash Tort}, 
+%   \texttt{\textbackslash lent}, 
+%   \texttt{\textbackslash Lent}, 
+%   \texttt{\textbackslash Brac}, 
+%   매크로 추가됨%
+% }
+% \begin{macro}{\ltort,\rtort,\tort}
+%  사다리꼴 괄호(tortoise shell bracket, \tort{~~})는 |\ltort|, |\rtort|, |\tort|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\ltort{〔}\newcommand*\rtort{〕}%
+  \newcommand*\tort[1]{{\ltort{#1}\rtort}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lTort,\rTort,\Tort}
+%  |tort|의 첫 번째 |t|를 대문자로 입력하면 겹사다리꼴 괄호(white tortoise shell bracket, \textsf{\Tort{~~}})가 조판된다.
+%    \begin{macrocode}
+  \newcommand*\lTort{〘}\newcommand*\rTort{〙}%
+  \newcommand*\Tort[1]{{\lTort{#1}\rTort}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\llent,\rlent,\lent}
+%  렌즈꼴 괄호(lenticular bracket, \lent{~~})는 |\llent|, |\rlent|, |\lent|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\llent{【}\newcommand*\rlent{】}%
+  \newcommand*\lent[1]{{\llent{#1}\rlent}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lLent,\rLent,\Lent}
+%  겹렌즈꼴 괄호(white lenticular bracket, \textsf{\Lent{~~}})는 |\lLent|, |\rLent|, |\Lent|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\lLent{〖}\newcommand*\rLent{〗}%
+  \newcommand*\Lent[1]{{\lLent{#1}\rLent}}%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\lBrac,\rBrac,\Brac}
+%  겹대괄호(white square bracket, [\![~~]\!])는 |\lBrac|, |\rBrac|, |\Brac|으로 입력한다. \LaTeX 과 \koTeX-utf의 기본 글꼴의 한계로 아래 코드에는 괄호가 공백으로 표시되지만, 소스 파일을 열어 보면 괄호를 확인할 수 있을 것이다.
+%    \begin{macrocode}
+  \newcommand*\lBrac{〚}\newcommand*\rBrac{〛}%
+  \newcommand*\Brac[1]{{\lBrac{#1}\rBrac}}%
+%    \end{macrocode}
+% \end{macro}
+% 매크로 정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+\fi
+%    \end{macrocode}
+% 
+% \subsubsection{모점과 고리점}
+% 모점과 고리점은 |\ifkopunct@vertical| 스위치가 |true|일 때에만 정의된다.
+%    \begin{macrocode}
+\ifkopunct@vertical
+%    \end{macrocode}
+%  \changes{v1.3}{2025/09/27}{\texttt{\textbackslash mo}, \texttt{\textbackslash gori} 매크로 추가됨}
+% \begin{macro}{\mo,\gori}
+%   모점은 |\mo|로, 고리점은 |\gori|로 입력한다.
+%    \begin{macrocode}
+  \newcommand*\mo{、}%
+  \newcommand*\gori{。}%
+%    \end{macrocode}
+% \end{macro}
+% 매크로 정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+\fi
+%    \end{macrocode}
+% 
+% \subsubsection{물결표 재정의}
+% 물결표는 |\kopunct@tildestatus|의 값에 따라 재정의 방식과 여부가 결정된다. 먼저 값이 0일 때에는 재정의를 하지 않는다.
+%    \begin{macrocode}
+\ifcase\kopunct@tildestatus
+  \or
+%    \end{macrocode}
+% 값이 1인 경우, 레거시 엔진에서는 물결표를 더 보기 좋게 조판하기 위해 |\textasciitilde|를 재정의한다.
+%    \begin{macrocode}
+    \iftutex\else
+%    \end{macrocode}
+% \begin{macro}{\kopunct@tilde}
+%  |\kopunct@tilde|는 올바른 형태의 물결표를 조판하는 제어 문자열이다.
+%  \begin{macro}{\kopunct@f@size,\kopunct@f@baselineskip}
+%   |\kopunct@tilde|의 정의에는 현재 글꼴 크기를 저장하는 변수 |\kopunct@f@size|와 줄 높이를 저장하는 변수 |\kopunct@f@baslineskip|이 필요하다.
+%    \begin{macrocode}
+      \newlength\kopunct@f@size
+      \newlength\kopunct@f@baslineskip
+%    \end{macrocode}
+%  \end{macro}
+%  \begin{macro}{\TildeScaleFactor,\TildeRaise,\TildeHeight}
+%   물결표의 모양을 조정하는 변수 세 개를 정의한다.
+%    \begin{macrocode}
+      \newcommand\TildeScaleFactor{1.5}%
+      \newcommand\TildeRaise{-1.35ex}%
+      \newcommand\TildeHeight{1ex}%
+%    \end{macrocode}
+%  \end{macro}
+%  이상의 변수들을 바탕으로 |\kopunct@tilde|를 정의한다. 글꼴 크기를 |\TildeScaleFactor|배 키운 뒤, 이를 |\TildeRaise|에 저장된 값만큼 상하로 이동하여 틸데 악센트를 조판한다.
+%    \begin{macrocode}
+      \def\kopunct@tilde{%
+        \setlength\kopunct@f@size{\f@size pt}%
+        \setlength\kopunct@f@baslineskip\f@baselineskip
+        \raisebox{\TildeRaise}[\TildeHeight][0pt]{%
+          \fontsize{\TildeScaleFactor\kopunct@f@size}%
+              {\baselinestretch\kopunct@f@baslineskip}%
+          \selectfont\char"7E
+        }%
+      }%
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\~}
+%  \changes{v1.2}{2025/05/01}{물결표를 다른 기호로 대체하여 조판하는 기능 추가}
+%  이제 |\~{}|이 |\kopunct@tilde|를 사용하도록 |\~|를 재정의한다.
+%    \begin{macrocode}
+      \DeclareTextCompositeCommand{\~}{OT1}{}{\kopunct@tilde}
+      \DeclareTextCompositeCommand{\~}{T1}{}{\kopunct@tilde}
+%    \end{macrocode}
+% \end{macro}
+% 매크로 재정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+    \fi
+  \or
+%    \end{macrocode}
+% |\kopunct@tildestatus|의 값이 2인 경우, |\~{}|를 입력했을 때 한중일 물결표(\texttt{U+301C})를 조판하도록 |\~{}|를 재정의한다. 글꼴 문제로 아래 코드에는 기호가 표시되지 않는다.
+%    \begin{macrocode}
+    \iftutex
+      \DeclareTextCompositeCommand{\~}{TU}{}{〜}
+    \else
+      \DeclareTextCompositeCommand{\~}{OT1}{}{〜}
+      \DeclareTextCompositeCommand{\~}{T1}{}{〜}
+    \fi
+  \or
+%    \end{macrocode}
+% |\kopunct@tildestatus|의 값이 3인 경우, |\~{}|를 입력했을 때 전각 물결표(\texttt{U+FF5E})를 조판하도록 |~{}|를 재정의한다.
+%    \begin{macrocode}
+    \iftutex
+      \DeclareTextCompositeCommand{\~}{TU}{}{～}
+    \else
+      \DeclareTextCompositeCommand{\~}{OT1}{}{～}
+      \DeclareTextCompositeCommand{\~}{T1}{}{～}
+    \fi
+%    \end{macrocode}
+% 매크로 재정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+\fi
+%    \end{macrocode}
+% 
+% \subsection{\textsf{oblivoir}~호환 매크로 정의}
+% \textsf{oblivoir}~호환 매크로는 |\ifkopunct@oblivoir|~스위치가 |true|일 때에만 정의된다.
+%    \begin{macrocode}
+\ifkopunct@oblivoir
+%    \end{macrocode}
+%
+% \subsubsection{가운뎃점}
+% \begin{macro}{\cntrdot}
+%  가운뎃점은 |\cntrdot|으로 조판한다.
+%    \begin{macrocode}
+  \NewCommandCopy{\cntrdot}{\textperiodcentered}
+%    \end{macrocode}
+% \end{macro}
+% |\cntrdot|은 \textsf{kopunct}의 |\cdot|과는 달리 수식 모드에서는 사용할 수 없다.
+%
+% \subsubsection{줄임표}
+% \begin{macro}{\cntrdots}
+%  줄임표는 |\cntrdots|로 조판한다. 한국어에서 사용하는 형태의 줄임표가 조판된다. 줄임표 문자를 직접 입력하더라도 동일한 결과를 얻는다.
+%    \begin{macrocode}
+  \iftutex
+    \protected\def\cntrdots{…}
+  \else
+    \protected\def\cntrdots{\unichar{"2026}}
+    \DeclareUnicodeCharacter{2026}{\unichar{"2026}}
+  \fi
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\obldots}
+%  영어의 줄임표는 |\obldots|로 조판한다.
+%    \begin{macrocode}
+  \def\obldots{%
+      .\kern\fontdimen3\font
+      .\kern\fontdimen3\font
+      .\kern\fontdimen3\font
+  }
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\obellipsis}
+%  한국어의 6점 줄임표는 |\obellipsis|로 조판한다. \textsf{oblivoir}~클래스의 정의를 그대로 사용하였다.\footnote{따라서 \texttt{oblivoir}~옵션을 사용한 경우에는 모든 엔진에서 한국어 줄임표가 올바르게 조판되지만, \texttt{oblivoironly}~옵션을 사용한 경우에는 유니코드 엔진에서만 한국어 줄임표가 올바르게 조판된다. 레거시 엔진에서는 `\ldots\ldots'로 나타난다.}
+%    \begin{macrocode}
+  \protected\def\obellipsis{\textellipsis\textellipsis}
+%    \end{macrocode}
+%  이상의 매크로는 \textsf{kopunct}의 |\cdots|와 달리 수식 모드에서는 사용할 수 없다.
+% \end{macro}
+%
+% \subsubsection{낫표와 화살괄호}
+% \begin{macro}{\snm}
+%  |\snm|은 인자를 하나 입력받아 홑낫표로 감싸 준다.
+%    \begin{macrocode}
+  \def\snm#1{「#1」}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\bnm}
+%  |\bnm|은 인자를 하나 입력받아 겹낫표로 감싸 준다.
+%    \begin{macrocode}
+  \def\bnm#1{『#1』}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\cnm}
+%  |\cnm|은 인자를 하나 입력받아 홑화살괄호로 감싸 준다.
+%    \begin{macrocode}
+  \def\cnm#1{〈#1〉}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\ccnm}
+%  |\ccnm|은 인자를 하나 입력받아 겹화살괄호로 감싸 준다.
+%    \begin{macrocode}
+  \def\ccnm#1{《#1》}
+%    \end{macrocode}
+% \end{macro}
+% 이상의 매크로는 |\nat|, |\hwa|와 달리 인자들을 별도의 영역(group)으로 묶은 뒤 조판하지 않는다. 따라서 인자에 선언형 명령어를 사용할 때 주의해야 한다.
+%
+% \subsubsection{줄표}
+% \begin{macro}{\expldash}
+%  |\expldash|는 줄표를 조판한다. \textsf{oblivoir}와는 다르게 그냥 \TeX 의 엠~대시를 사용한다.
+%    \begin{macrocode}
+  \protected\def\expldash{\,---\,}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\explpunc}
+%  |\explpunc|도 정의되어 있다. \textsf{oblivoir}의 명령어와 동일한 방법으로 사용한다.
+%    \begin{macrocode}
+  \protected\def\explpunc.#1.\ {\,---#1---\,}
+%    \end{macrocode}
+% \end{macro}
+% 매크로 정의가 완료되었으면 스위치를 종료한다.
+%    \begin{macrocode}
+\fi
+%    \end{macrocode}
+% 
+% \makeatletter
+% \def\index@prologue{\section*{찾아보기}^^A
+%   \markboth{찾아보기}{찾아보기}^^A
+%   이탤릭체로 적힌 숫자는 해당 항목에 대한 설명이 있는 페이지를 가리키며,
+%   밑줄 쳐진 숫자는 해당 항목^^A
+%   \ifcodeline@index
+%     을 정의하는 코드의 줄 번호^^A
+%   \else
+%     의 정의^^A
+%   \fi
+%   를 가리킨다. 정체로 쓰인 숫자는 항목이 사용된
+%   \ifcodeline@index
+%     코드의 줄 번호^^A
+%   \else
+%     페이지 번호^^A
+%   \fi
+%   를 가리킨다.
+% }
+% \def\glossary@prologue{\section*{{변경 이력}}^^A
+%   \markboth{{변경 이력}}{{변경 이력}}^^A
+% }
+% \makeatother
+% 
+% \PrintIndex
+% \PrintChanges
+%
+% \Finale
+% 
